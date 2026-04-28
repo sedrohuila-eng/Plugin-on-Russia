@@ -11,8 +11,8 @@ android {
         applicationId = "com.plugin.russia.terminal"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     buildTypes {
@@ -34,8 +34,12 @@ android {
         jvmTarget = "17"
     }
 
-    androidResources {
-        noCompress += listOf("busybox-arm64-v8a", "busybox-armeabi-v7a", "busybox-x86_64")
+    packaging {
+        jniLibs {
+            // Force busybox lib to be extracted to nativeLibraryDir so it is
+            // exec-allowed on Android 10+ (SELinux blocks exec from filesDir).
+            useLegacyPackaging = true
+        }
     }
 }
 
